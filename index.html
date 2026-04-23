@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chhattisgarhi Food Recipe</title>
+
+<style>
+/* ===== RESET ===== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+.recipe-grid
+{
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 20px;
+padding: 20px;
+}
+
+body{
+    background:#f5f5f5;
+    color:#222;
+}
+
+/* ===== HEADER ===== */
+header{
+    background:#fff;
+    padding:20px 10px;
+    text-align:center;
+}
+
+header h1{
+    color:#008c3a;
+    font-size:42px;
+}
+
+header h2{
+    color:#d10000;
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#555;
+    font-size:14px;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+    background:#4f8fc9;
+}
+
+nav ul{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    list-style:none;
+}
+
+nav ul li{
+    margin:0;
+}
+
+nav ul li a{
+    display:block;
+    padding:15px 20px;
+    color:#fff;
+    text-decoration:none;
+    font-size:20px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    background:#2e6fa7;
+}
+
+/* ===== SEARCH BAR ===== */
+.search-box{
+    display:flex;
+    justify-content:center;
+    padding:15px;
+    background:#fff;
+}
+
+.search-box input{
+    width:320px;
+    max-width:80%;
+    padding:10px;
+    border:2px solid #ffc400;
+    border-radius:4px 0 0 4px;
+    outline:none;
+}
+
+.search-box button{
+    padding:10px 15px;
+    border:none;
+    background:#ffc400;
+    cursor:pointer;
+    font-size:18px;
+    border-radius:0 4px 4px 0;
+}
+
+/* ===== MAIN SECTION ===== */
+.container{
+    display:grid;
+    grid-template-columns:250px 1fr;
+    gap:20px;
+    padding:20px;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+    background:#fff;
+    padding:15px;
+    border-radius:8px;
+}
+
+.sidebar h3{
+    margin-bottom:15px;
+    color:#d10000;
+    text-align:center;
+}
+
+.sidebar .box{
+    background:#f0f0f0;
+    margin-bottom:15px;
+    padding:20px;
+    text-align:center;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+/* ===== CONTENT ===== */
+.content{
+    background:#fff;
+    padding:20px;
+    border-radius:8px;
+}
+
+.recipe-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#fafafa;
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h4{
+    padding:10px;
+    text-align:center;
+    color:#333;
+}
+
+.card p{
+    padding:0 10px 15px;
+    font-size:14px;
+}
+
+/* ===== ABOUT ===== */
+.about{
+    margin-top:30px;
+}
+
+.about h2{
+    color:#008c3a;
+    margin-bottom:10px;
+}
+
+/* ===== SOCIAL ===== */
+.social{
+    margin-top:25px;
+    text-align:center;
+}
+
+.social a{
+    display:inline-block;
+    margin:8px;
+    background:#4f8fc9;
+    color:#fff;
+    width:45px;
+    height:45px;
+    line-height:45px;
+    border-radius:50%;
+    text-decoration:none;
+    font-size:22px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#222;
+    color:#fff;
+    text-align:center;
+    padding:15px;
+    margin-top:30px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+    .container{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        order:2;
+    }
+
+    .content{
+        order:1;
+    }
+}
+
+@media(max-width:600px){
+    header h1{
+        font-size:30px;
+    }
+
+    header h2{
+        font-size:22px;
+    }
+
+    nav ul li a{
+        font-size:16px;
+        padding:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h2>छत्तीसगढ़ी पकवान , खाइये और बनाइये</h2>
+    <h1>Chhattisgarhi Food Recipe</h1>
+    <p>Discover Traditional Chhattisgarh Taste</p>
+</header>
+
+<!-- NAVBAR -->
+<nav>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About CG</a></li>
+<li><a href="#">Food Recipe</a></li>
+<li><a href="#">Add Recipe</a></li>
+<li><a href="#">Login</a></li>
+<li><a href="#">Contact</a></li>
+<li><a href="#">Order</a></li>
+</ul>
+</nav>
+
+<!-- SEARCH -->
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search your food...">
+    <button onclick="searchFood()">🔍</button>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h3>Services</h3>
+
+    <div class="box">📩 Send Recipe</div>
+    <div class="box">🎬 Video Gallery</div>
+    <div class="box">⭐ Review Us</div>
+    <div class="box">🥗 Healthy Tips</div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<div class="recipe-grid" id="recipeGrid">
+
+<div class="card">
+<img src="C:\Users\STA-MADH-56\Desktop\Voseen\PROJECTWORK\CG food project\image gallery\aamat.png" alt="">
+<h4>Aamat</h4>
+<p>Traditional Chhattisgarhi curry made with mixed vegetables.</p>
+</div>
+
+<div class="card">
+<img src="C:\Users\STA-MADH-56\Desktop\Voseen\PROJECTWORK\CG food project\image gallery\bafauri.png" alt="">
+<h4>Bafauri</h4>
+<p>Healthy steamed snack made from chana dal.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950" alt="">
+<h4>Bhajiya</h4>
+<p>Crispy pakoda loved during rainy season.</p>
+</div>
+
+</div>
+
+<div class="about">
+<h2>छत्तीसगढ़ का संक्षिप्त परिचय</h2>
+<p>
+Chhattisgarh is known for forests, tribal culture, rice production and delicious traditional foods.
+The cuisine is healthy, simple and full of natural ingredients.
+</p>
+</div>
+
+<div class="social">
+<h2>Connect With Us</h2>
+<a href="#">▶</a>
+<a href="#">f</a>
+<a href="#">🐦</a>
+<a href="#">📷</a>
+<a href="#">📞</a>
+</div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+© 2026 Chhattisgarhi Food Recipe | Designed by Harish Sahu
+</footer>
+
+<script>
+function searchFood(){
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+        let title = card.querySelector("h4").innerText.toLowerCase();
+
+        if(title.includes(input)){
+            card.style.display="block";
+        }else{
+            card.style.display="none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
